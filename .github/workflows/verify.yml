@@ -1,0 +1,51 @@
+name: Verify starter
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: starter_test
+          POSTGRES_HOST_AUTH_METHOD: trust # Ephemeral CI database only.
+          POSTGRES_DB: starter_test
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U starter_test -d starter_test"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 15
+    env:
+      ConnectionStrings__Database: Host=127.0.0.1;Port=55432;Database=starter_test;Username=starter_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build
+      - run: dotnet tool restore
+      - run: dotnet ef database update --project src/SliceStarter.Api
+      - name: HTTP acceptance
+        shell: bash
+        run: |
+          dotnet run --no-build --project src/SliceStarter.Api --launch-profile http >/tmp/starter.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true; tail -60 /tmp/starter.log' EXIT
+          for i in {1..30}; do
+            if curl --fail --silent http://localhost:5180/health/ready >/dev/null; then break; fi
+            sleep 1
+          done
+          python3 scripts/smoke.py http://localhost:5180
+      - name: Install and build renamed template
+        shell: bash
+        run: |
+          dotnet new install .
+          dotnet new slice-api -n ExampleService -o /tmp/ExampleService
+          dotnet build /tmp/ExampleService/ExampleService.slnx

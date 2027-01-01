@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Evorix Systems",
+  "classifications": [
+    "Web",
+    "API",
+    "Vertical Slice",
+    "CQRS"
+  ],
+  "identity": "Evorix.SliceStarter.Api",
+  "name": "Vertical Slice API Starter",
+  "shortName": "slice-api",
+  "sourceName": "SliceStarter",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sources": [
+    {
+      "exclude": [
+        "**/[Bb]in/**",
+        "**/[Oo]bj/**",
+        "**/.git/**",
+        "**/.vs/**",
+        "**/TestResults/**",
+        ".template.config/**",
+        ".env",
+        "**/*.user",
+        "**/*.suo",
+        "**/__pycache__/**",
+        ".github/**"
+      ]
+    }
+  ]
+}

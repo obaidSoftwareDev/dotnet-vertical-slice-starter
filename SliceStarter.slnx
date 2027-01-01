@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SliceStarter.Api/SliceStarter.Api.csproj" />
+  </Folder>
+</Solution>

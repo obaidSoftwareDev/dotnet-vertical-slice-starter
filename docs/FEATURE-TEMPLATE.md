@@ -1,0 +1,13 @@
+# Feature specification: [name]
+
+- Requirement IDs: [link]
+- Actor and permission: [who is allowed]
+- Preconditions: [what must exist]
+- Endpoint / UI entry point: [route]
+- Command or query: [request fields]
+- Business rules: [validation, state, scope, approvals]
+- Success response and effects: [data changes]
+- Failure paths: [invalid, not found, forbidden, conflict, rollback]
+- Test cases: [positive, negative, boundary, concurrency, authorization]
+- Evidence: [test and observation, no secret values]
+- Owner: [name]; status: [planned]
